@@ -1,8 +1,19 @@
-# Hukam Pay
+# Hukam Pay (Frontend UI MVP)
 
-**Pakistan in your pocket** — A tourist-first digital PKR wallet for Pakistan.
+[![Platform](https://img.shields.io/badge/platform-Next.js%2014-black.svg)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/language-TypeScript-blue.svg)](https://www.typescriptlang.org/)
+[![TailwindCSS](https://img.shields.io/badge/style-TailwindCSS-38bdf8.svg)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Top up with Apple Pay, Google Pay, or any international card. Scan any local QR code (JazzCash, EasyPaisa, Raast) to pay merchants instantly.
+> **IMPORTANT DISCLAIMER**: This project is a **Frontend UI MVP & Prototype**. It demonstrates the user experience, onboarding flows, wallet interfaces, and admin dashboards. It does **not** process real financial transactions or interface with live banking backends.
+
+---
+
+## Overview
+
+**Pakistan in your pocket** — A tourist-first digital PKR wallet concept designed for seamless international visitor payments across Pakistan.
+
+Conceptually allows visitors to top up using international payment methods and scan local EMVCo QR codes (Raast, JazzCash, EasyPaisa) for instant digital payments.
 
 ---
 
@@ -10,93 +21,64 @@ Top up with Apple Pay, Google Pay, or any international card. Scan any local QR 
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS |
-| Auth | Supabase Auth (Google OAuth) |
-| Database | Supabase PostgreSQL + Row Level Security |
-| Edge Functions | Supabase Edge Functions (Deno) |
-| Storage | Supabase Storage (KYC documents) |
-| QR Scanning | html5-qrcode |
-| Exchange Rates | Open Exchange Rates API |
-| Fonts | Sora + Space Mono (Google Fonts) |
+| **Framework** | Next.js 14 (App Router), React 18 |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS, PostCSS |
+| **Auth & Database (Simulated/Backend)** | Supabase Auth, PostgreSQL + RLS |
+| **QR Engine** | `html5-qrcode` & EMVCo TLV Parser |
+| **Exchange Rate API** | Open Exchange Rates API |
+| **Design System** | Sora + Space Mono typography, Dark-mode first UI |
 
 ---
 
-## Setup Guide
+## Key UI Modules & Features
 
-### 1. Install Dependencies
+- **Tourist-First Onboarding**: One-tap authentication and KYC verification simulation (passport & selfie capture).
+- **Interactive PKR Wallet Dashboard**: Real-time balance display, currency exchange preview, and top-up fee calculation breakdown.
+- **Merchant QR Scanner**: Client-side camera QR code scanner with EMVCo parsing for Pakistani payment standards (Raast, JazzCash, EasyPaisa).
+- **Comprehensive Admin Panel**: KYC review queue, user account management, and platform transaction ledger.
+- **Mobile-First Responsive Design**: Optimized for modern mobile viewport standards with full desktop admin responsiveness.
+
+---
+
+## Local Setup & Development
+
+### 1. Prerequisites
+- Node.js 18.x or 20.x+
+- npm or yarn
+
+### 2. Installation
 
 ```bash
+# Clone repository
+git clone https://github.com/hellohukam/hukam-pay.git
+cd hukam-pay
+
+# Install dependencies
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 3. Environment Setup
 
 ```bash
-cp .env.local.example .env.local
+cp .env.example .env.local
 ```
 
-Fill in the following:
-
-- `NEXT_PUBLIC_SUPABASE_URL` — Your Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon/public key
-- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server-only)
-- `OPEN_EXCHANGE_RATES_APP_ID` — Get a free key at [openexchangerates.org](https://openexchangerates.org)
-- `SUMSUB_API_KEY` / `SUMSUB_SECRET_KEY` — Optional, for production KYC
-
-### 3. Run Database Migrations
-
-Open your Supabase SQL Editor and run the contents of:
-
-```
-supabase/migrations/001_schema.sql
+Configure your local credentials in `.env.local`:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_key
+OPEN_EXCHANGE_RATES_APP_ID=your_api_id
 ```
 
-This creates all tables (profiles, transactions, kyc_documents, platform_ledger, exchange_rates), RLS policies, triggers, and RPC functions.
-
-### 4. Create Storage Bucket
-
-In Supabase Dashboard → Storage:
-
-1. Create a new bucket called `kyc-documents`
-2. Set it as **private** (not public)
-3. Apply the RLS policies from the bottom of `001_schema.sql`
-
-### 5. Enable Google Auth Provider
-
-In Supabase Dashboard → Authentication → Providers:
-
-1. Enable **Google** provider
-2. Add your Google OAuth Client ID and Secret
-3. Add `http://localhost:3000/auth/callback` to allowed redirect URLs
-
-### 6. Deploy Edge Functions
-
-```bash
-supabase functions deploy process-topup
-supabase functions deploy process-payment
-```
-
-Set function secrets:
-
-```bash
-supabase secrets set OPEN_EXCHANGE_RATES_APP_ID=your_key_here
-```
-
-### 7. Run Development Server
+### 4. Run Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-### 8. Create an Admin User
-
-After signing up, manually update your profile role in SQL:
-
-```sql
-UPDATE profiles SET role = 'admin' WHERE email = 'your@email.com';
-```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -105,63 +87,25 @@ UPDATE profiles SET role = 'admin' WHERE email = 'your@email.com';
 ```
 hukam-pay/
 ├── app/                          # Next.js App Router pages
-│   ├── layout.tsx                # Root layout (fonts, providers)
+│   ├── layout.tsx                # Root layout & providers
 │   ├── page.tsx                  # Landing page
-│   ├── auth/                     # Google OAuth flow
-│   ├── dashboard/                # User-facing app
-│   │   ├── page.tsx              # Wallet dashboard
-│   │   ├── topup/                # Add money flow
-│   │   ├── scan/                 # QR scanner + payment
-│   │   ├── kyc/                  # Identity verification
+│   ├── auth/                     # Authentication routes
+│   ├── dashboard/                # User wallet dashboard & sub-routes
+│   │   ├── topup/                # Add funds interface
+│   │   ├── scan/                 # Merchant QR scanner
+│   │   ├── kyc/                  # KYC upload flow
 │   │   ├── history/              # Transaction history
-│   │   └── profile/              # User profile & settings
-│   ├── admin/                    # Admin panel
-│   │   ├── page.tsx              # Overview & KYC queue
-│   │   ├── users/                # User management
-│   │   └── ledger/               # Platform ledger
-│   └── api/                      # Server-side API routes
-├── components/                   # Reusable UI components
-│   ├── ui/                       # Design system primitives
-│   ├── layout/                   # Navigation, sidebar
-│   ├── dashboard/                # Dashboard-specific
-│   └── transactions/             # Transaction components
-├── lib/                          # Shared utilities
-│   ├── supabase/                 # Supabase clients
-│   ├── utils/                    # QR parser, fee calc, etc.
-│   └── hooks/                    # React hooks
-├── supabase/                     # Supabase config
-│   ├── migrations/               # SQL schema
-│   └── functions/                # Edge functions (Deno)
-├── types/                        # TypeScript definitions
-└── middleware.ts                 # Route protection
+│   │   └── profile/              # User settings
+│   ├── admin/                    # Admin portal
+│   └── api/                      # Edge / Serverless API routes
+├── components/                   # UI Design system & widgets
+├── lib/                          # Helpers, QR parsers, Supabase clients
+├── supabase/                     # SQL migrations & Edge functions
+└── types/                        # TypeScript types
 ```
 
 ---
 
-## Key Features
+## License & Author
 
-- **Google OAuth** — One-tap sign up, no passwords
-- **KYC Verification** — Passport + selfie upload to Supabase Storage
-- **PKR Wallet** — Real-time balance with Supabase Realtime
-- **QR Scanner** — EMVCo TLV parser for Raast, JazzCash, EasyPaisa
-- **10% Fee Model** — Transparent fee breakdown before every top-up
-- **Admin Panel** — KYC review queue, user management, master ledger
-- **Dark Mode** — Full dark mode support across all pages
-- **Mobile-First** — Max-width 430px user interface, full-width admin
-
----
-
-## Mocked Services
-
-The following are mocked with a `Promise.resolve` delay:
-
-- **Card charging** (Wise/Stripe) — 2-second delay in `process-topup`
-- **Raast/JazzCash/EasyPaisa payout** — 1.5-second delay in `process-payment`
-
-All other features (auth, database, file storage, exchange rates, QR parsing) are fully functional.
-
----
-
-## License
-
-Private — All rights reserved.
+Maintained by [hellohukam](https://github.com/hellohukam). Released under the MIT License.
