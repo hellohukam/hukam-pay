@@ -273,6 +273,7 @@ export default function KYCPage() {
               <div className={`border-2 border-dashed rounded-card p-4 text-center transition-colors ${frontPreview ? 'border-brand-teal' : 'border-gray-300 dark:border-gray-700 hover:border-brand-teal'}`}>
                 {frontPreview ? (
                   <div className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={frontPreview} alt="Passport front" className="w-full h-24 object-cover rounded-btn" />
                     <button
                       onClick={(e) => { e.preventDefault(); setPassportFront(null); setFrontPreview(null); }}
@@ -296,6 +297,7 @@ export default function KYCPage() {
               <div className={`border-2 border-dashed rounded-card p-4 text-center transition-colors ${backPreview ? 'border-brand-teal' : 'border-gray-300 dark:border-gray-700 hover:border-brand-teal'}`}>
                 {backPreview ? (
                   <div className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={backPreview} alt="Passport back" className="w-full h-24 object-cover rounded-btn" />
                     <button
                       onClick={(e) => { e.preventDefault(); setPassportBack(null); setBackPreview(null); }}
@@ -334,6 +336,7 @@ export default function KYCPage() {
           <div className="text-center">
             {selfiePreview ? (
               <div className="relative inline-block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={selfiePreview} alt="Selfie" className="w-48 h-48 object-cover rounded-full border-4 border-brand-teal mx-auto" />
                 <button
                   onClick={() => { setSelfie(null); setSelfiePreview(null); }}
