@@ -14,6 +14,7 @@ export default function LandingPage() {
           <Link
             href="/auth"
             className="text-sm font-sora font-medium text-brand-teal hover:text-brand-teal-dark dark:text-brand-teal-mid dark:hover:text-brand-teal-light transition-colors"
+            aria-label="Sign in to Hukam Pay"
           >
             Sign in →
           </Link>
@@ -51,6 +52,7 @@ export default function LandingPage() {
             <Link
               href="/auth"
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-teal text-white rounded-btn font-sora font-medium text-base hover:bg-brand-teal-dark transition-all duration-150 active:scale-[0.98]"
+              aria-label="Get started with Hukam Pay"
             >
               Get started — it&apos;s free
               <ArrowRight className="w-4 h-4" />
@@ -58,6 +60,7 @@ export default function LandingPage() {
             <a
               href="#features"
               className="text-sm font-sora font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              aria-label="Learn more about features"
             >
               Learn more ↓
             </a>
