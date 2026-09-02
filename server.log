@@ -1,0 +1,19 @@
+
+> hukam-pay@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.21
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1834ms
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 1792ms (126 modules)
+ ○ Compiling /auth ...
+ ✓ Compiled /auth in 7.5s (630 modules)
+ GET /auth 200 in 8553ms
+ ✓ Compiled in 1117ms (315 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (231kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ GET /auth 200 in 43ms
+ GET /auth 200 in 34ms
