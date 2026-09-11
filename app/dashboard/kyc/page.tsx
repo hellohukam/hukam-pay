@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Upload, Camera, Clock, AlertCircle, CheckCircle, X } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -272,8 +273,8 @@ export default function KYCPage() {
             <label className="cursor-pointer">
               <div className={`border-2 border-dashed rounded-card p-4 text-center transition-colors ${frontPreview ? 'border-brand-teal' : 'border-gray-300 dark:border-gray-700 hover:border-brand-teal'}`}>
                 {frontPreview ? (
-                  <div className="relative">
-                    <img src={frontPreview} alt="Passport front" className="w-full h-24 object-cover rounded-btn" />
+                  <div className="relative w-full h-24">
+                    <Image src={frontPreview} alt="Passport front" fill className="object-cover rounded-btn" unoptimized />
                     <button
                       onClick={(e) => { e.preventDefault(); setPassportFront(null); setFrontPreview(null); }}
                       className="absolute -top-2 -right-2 w-5 h-5 bg-danger text-white rounded-full flex items-center justify-center"
@@ -295,8 +296,8 @@ export default function KYCPage() {
             <label className="cursor-pointer">
               <div className={`border-2 border-dashed rounded-card p-4 text-center transition-colors ${backPreview ? 'border-brand-teal' : 'border-gray-300 dark:border-gray-700 hover:border-brand-teal'}`}>
                 {backPreview ? (
-                  <div className="relative">
-                    <img src={backPreview} alt="Passport back" className="w-full h-24 object-cover rounded-btn" />
+                  <div className="relative w-full h-24">
+                    <Image src={backPreview} alt="Passport back" fill className="object-cover rounded-btn" unoptimized />
                     <button
                       onClick={(e) => { e.preventDefault(); setPassportBack(null); setBackPreview(null); }}
                       className="absolute -top-2 -right-2 w-5 h-5 bg-danger text-white rounded-full flex items-center justify-center"
@@ -333,8 +334,8 @@ export default function KYCPage() {
 
           <div className="text-center">
             {selfiePreview ? (
-              <div className="relative inline-block">
-                <img src={selfiePreview} alt="Selfie" className="w-48 h-48 object-cover rounded-full border-4 border-brand-teal mx-auto" />
+              <div className="relative inline-block w-48 h-48">
+                <Image src={selfiePreview} alt="Selfie" fill className="object-cover rounded-full border-4 border-brand-teal mx-auto" unoptimized />
                 <button
                   onClick={() => { setSelfie(null); setSelfiePreview(null); }}
                   className="absolute top-0 right-0 w-8 h-8 bg-danger text-white rounded-full flex items-center justify-center"
